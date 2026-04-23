@@ -30,13 +30,27 @@ J = pi/2*r^4;
 I = pi/4*r^4;
 Q = 2/3*r^3;
 
-% Solving 
+% Solving
 M = F_z*a;
 
-C.tau_yz = abs(F_z*Q/(I*D)); % psi
-C.sigma_y = 0;
+tau_Cyz = abs(F_z*Q/(I*D)); % psi
+sigma_Cy = 0;
 
-D.tau_yz = 0;
-D.sigma_y =abs(r*M/I);
+tau_Dyz = 0;
+sigma_Dy =(r*M/I);
+
+% Von Mises
+sigma_CVM = sqrt(sigma_Cy^2 + 3*tau_Cyz^2);
+sigma_DVM = sqrt(sigma_Dy^2 + 3*tau_Dyz^2);
+
+% FOS
+%Only analize Point D as it experiences peak Von Mises Stress
+sigma_yeild_titanium = 120*1000; % psi
+sigma_yeild_AISI_4140 = 131*1000; % psi
+sigma_yeild_AISI_1040 = 90*1000; % psi
+
+n_titanium = sigma_yeild_titanium/sigma_DVM
+n_AISI_4140 = sigma_yeild_AISI_4140/sigma_DVM
+n_AISI_1040 = sigma_yeild_AISI_1040/sigma_DVM
 
 
